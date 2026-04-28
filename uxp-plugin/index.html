@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MCP Bridge</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 10px; background: #232323; color: #e0e0e0; font-size: 12px; }
+    h2 { margin: 0 0 8px 0; font-size: 14px; }
+    .status { padding: 6px 10px; border-radius: 4px; margin: 6px 0; background: #333; }
+    .status.running { border-left: 3px solid #0f0; }
+    .status.stopped { border-left: 3px solid #f00; }
+    button { padding: 6px 12px; background: #0066ff; color: white; border: none; border-radius: 4px; cursor: pointer; margin: 4px 4px 4px 0; }
+    button:hover { background: #0052cc; }
+    button.stop { background: #cc0000; }
+    button.stop:hover { background: #aa0000; }
+    #log { background: #1a1a1a; padding: 8px; max-height: 200px; overflow-y: auto; margin-top: 8px; font-family: monospace; font-size: 11px; border-radius: 4px; }
+    .log-ok { color: #0f0; }
+    .log-err { color: #f55; }
+    .log-cmd { color: #5af; }
+  </style>
+</head>
+<body>
+  <h2>MCP Bridge (UXP)</h2>
+  <div class="status stopped" id="statusDiv">
+    <span id="statusText">Stopped</span> | Commands: <span id="cmdCount">0</span>
+  </div>
+  <button id="btnStart" onclick="startBridge()">Start Bridge</button>
+  <button id="btnStop" class="stop" onclick="stopBridge()">Stop Bridge</button>
+  <div id="log"></div>
+  <script src="main.js"></script>
+</body>
+</html>

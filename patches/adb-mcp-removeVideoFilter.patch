@@ -1,0 +1,58 @@
+diff --git a/uxp/pr/commands/core.js b/uxp/pr/commands/core.js
+index e6b66e2..17e8e6a 100644
+--- a/uxp/pr/commands/core.js
++++ b/uxp/pr/commands/core.js
+@@ -162,7 +162,7 @@ const appendVideoFilter = async (command) => {
+         throw new Error(`appendVideoFilter : Requires an active sequence.`)
+     }
+ 
+-    let trackItem = await getTrackTrack(sequence, options.videoTrackIndex, options.trackItemIndex, TRACK_TYPE.VIDEO)
++    let trackItem = await getTrack(sequence, options.videoTrackIndex, options.trackItemIndex, TRACK_TYPE.VIDEO)
+ 
+     let effectName = options.effectName
+     let properties = options.properties
+@@ -562,6 +562,36 @@ const exportSequence = async (command) => {
+     await manager.exportSequence(sequence, constants.ExportType.IMMEDIATELY, outputPath, presetPath);
+ }
+ 
++const removeVideoFilter = async (command) => {
++    let options = command.options
++    let id = options.sequenceId
++    let sequence = await _getSequenceFromId(id)
++    if(!sequence) {
++        throw new Error(`removeVideoFilter : Requires an active sequence.`)
++    }
++    let trackItem = await getTrack(sequence, options.videoTrackIndex, options.trackItemIndex, TRACK_TYPE.VIDEO)
++    let effectName = options.effectName
++    let project = await app.Project.getActiveProject()
++    let componentChain = await trackItem.getComponentChain()
++    const count = componentChain.getComponentCount()
++    let removed = false
++    for (let i = count - 1; i >= 0; i--) {
++        const component = componentChain.getComponentAtIndex(i)
++        const matchName = await component.getMatchName()
++        if (matchName === effectName) {
++            execute(() => {
++                let action = componentChain.createRemoveComponentAction(component)
++                return [action]
++            }, project)
++            removed = true
++            break
++        }
++    }
++    if (!removed) {
++        throw new Error(`removeVideoFilter : Effect "${effectName}" not found on clip.`)
++    }
++}
++
+ const commandHandlers = {
+     exportSequence,
+     moveProjectItemsToBin,
+@@ -585,6 +615,7 @@ const commandHandlers = {
+     addMediaToSequence,
+     importMedia,
+     createProject,
++    removeVideoFilter,
+ };
+ 
+ module.exports = {

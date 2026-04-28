@@ -1,0 +1,23 @@
+{
+  "name": "MCP Bridge",
+  "id": "com.mcp.premiere.bridge",
+  "version": "1.0.0",
+  "manifestVersion": 5,
+  "host": [
+    {
+      "app": "premierepro",
+      "minVersion": "25.0.0"
+    }
+  ],
+  "entryPoints": [
+    {
+      "type": "panel",
+      "name": "MCP Bridge",
+      "main": "index.html"
+    }
+  ],
+  "requiredPermissions": [
+    { "name": "network" },
+    { "name": "localFileSystem" }
+  ]
+}
